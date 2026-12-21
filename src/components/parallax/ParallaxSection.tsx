@@ -1,7 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+} from "framer-motion";
 import { useRef } from "react";
 
 type Props = {
@@ -11,6 +16,7 @@ type Props = {
 };
 
 export function ParallaxSection({ imageUrl, title, subtitle }: Props) {
+  const reducedMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -21,18 +27,15 @@ export function ParallaxSection({ imageUrl, title, subtitle }: Props) {
   const y = useTransform(scrollYProgress, [0, 1], [-200, 200]);
 
   return (
-    <section
-      ref={ref}
-      className="relative h-screen w-full overflow-hidden"
-    >
+    <section ref={ref} className="relative h-screen w-full overflow-hidden">
       {/* background */}
       <motion.div
-        style={{ y }}
+        style={{ y: reducedMotion ? 0 : y }}
         className="absolute inset-0"
       >
         <Image
           src={imageUrl}
-          alt={title}
+          alt=""
           fill
           className="object-cover"
           sizes="100vw"
@@ -45,15 +48,9 @@ export function ParallaxSection({ imageUrl, title, subtitle }: Props) {
       {/* content */}
       <div className="relative z-10 flex items-center justify-center h-full">
         <div className="text-center text-white max-w-3xl px-6">
-          <h2 className="text-5xl md:text-7xl font-bold mb-6">
-            {title}
-          </h2>
+          <h2 className="text-5xl md:text-7xl font-bold mb-6">{title}</h2>
 
-          {subtitle && (
-            <p className="text-xl opacity-90">
-              {subtitle}
-            </p>
-          )}
+          {subtitle && <p className="text-xl opacity-90">{subtitle}</p>}
         </div>
       </div>
     </section>

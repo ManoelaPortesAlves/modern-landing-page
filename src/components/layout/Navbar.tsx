@@ -15,12 +15,8 @@ export function Navbar() {
   return (
     <motion.header
       animate={{
-        backgroundColor: scrolled
-          ? "rgba(0,0,0,0.8)"
-          : "rgba(0,0,0,0.3)",
-        backdropFilter: scrolled
-          ? "blur(12px)"
-          : "blur(0px)",
+        backgroundColor: scrolled ? "rgba(0,0,0,0.8)" : "rgba(0,0,0,0.3)",
+        backdropFilter: scrolled ? "blur(12px)" : "blur(0px)",
       }}
       transition={{ duration: 0.3 }}
       className="
@@ -32,9 +28,7 @@ export function Navbar() {
       "
     >
       <Container>
-
         <div className="flex justify-between items-center py-4 text-white">
-
           <motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -44,27 +38,24 @@ export function Navbar() {
           </motion.span>
 
           <div className="flex gap-6">
+            <NavItem label="Home" href="#home" />
 
-            <NavItem label="Home" />
-
-            <NavItem label="Projects" />
-
+            <NavItem label="Projects" href="#projects" />
           </div>
-
         </div>
-
       </Container>
     </motion.header>
   );
 }
 
-function NavItem({ label }: { label: string }) {
+function NavItem({ label, href }: { label: string; href: string }) {
   return (
-    <motion.button
+    <motion.a
+      href={href}
       whileHover={{ y: -2 }}
       className="opacity-80 hover:opacity-100 transition"
     >
       {label}
-    </motion.button>
+    </motion.a>
   );
 }

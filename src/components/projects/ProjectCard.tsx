@@ -28,18 +28,14 @@ export function ProjectCard({ project }: Props) {
           alt={project.title}
           fill
           className="object-cover"
+          sizes="(max-width: 768px) 100vw, 50vw"
         />
       </div>
 
       <div className="p-6">
+        <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
 
-        <h3 className="text-xl font-semibold mb-2">
-          {project.title}
-        </h3>
-
-        <p className="opacity-70 mb-4">
-          {project.description}
-        </p>
+        <p className="opacity-70 mb-4">{project.description}</p>
 
         <div className="flex flex-wrap gap-2 mb-4">
           {project.tech.map((tech) => (
@@ -57,6 +53,19 @@ export function ProjectCard({ project }: Props) {
           ))}
         </div>
 
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+            aria-label={
+              "View source for " + project.title + " (opens in a new tab)"
+            }
+          >
+            View source ↗
+          </a>
+        )}
       </div>
     </motion.div>
   );

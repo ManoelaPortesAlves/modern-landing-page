@@ -4,13 +4,16 @@ import Image from "next/image";
 
 export function Hero() {
   return (
-    <section className="relative h-screen flex items-center justify-center overflow-hidden">
-
+    <section
+      id="home"
+      className="relative h-screen flex items-center justify-center overflow-hidden"
+    >
       {/* Background */}
       <Image
         src="/images/city-2.png"
-        alt="Hero"
+        alt=""
         fill
+        sizes="100vw"
         priority
         className="object-cover"
       />
@@ -20,7 +23,6 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative z-10 text-center px-6">
-
         <h1 className="text-5xl md:text-7xl font-bold mb-6">
           Frontend Engineer
         </h1>
@@ -28,9 +30,7 @@ export function Hero() {
         <p className="text-xl opacity-80 max-w-xl mx-auto">
           Building modern, scalable and performant web applications
         </p>
-
       </div>
-
     </section>
   );
 }
